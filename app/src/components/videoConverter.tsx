@@ -3,7 +3,7 @@
 import { FileInput, Label } from "flowbite-react";
 import { ChangeEvent, useState } from "react";
 import { downloadFile, fileNameFinder, notify } from "../services/utils";
-import { convertVideo, SupportedFormat } from "../services/video";
+import { SupportedFormat } from "../services/video";
 import { IoMdCloseCircleOutline } from "react-icons/io";
 
 export default function VideoConverter(props: {
@@ -103,6 +103,7 @@ const MyVideoCpnverter = (props: {
     try {
       setOutput(undefined);
       setState("loading");
+      const { convertVideo } = await import("../services/video");
       const out = await convertVideo(props.file, to);
       if (!(out instanceof Blob) || out.size === 0) {
         throw new Error("The conversion did not produce a valid output file. Try another format.");

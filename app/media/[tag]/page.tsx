@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation";
+import { BlogComponent } from "@/app/src/components/blogComponent";
+import { DataSecure } from "@/app/src/components/data";
 import FileLinks from "@/app/src/components/fileLinks";
+import FormatDef from "@/app/src/components/FormatDef";
+import { GlobalMain } from "@/app/src/components/Main";
 import MeadiaFeature from "@/app/src/components/mediaFeature";
 import VideoConverter from "@/app/src/components/videoConverter";
 import VideoLinks from "@/app/src/components/videoLinks";
@@ -38,7 +42,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center gap-10 bg-white px-6 py-16 dark:bg-black sm:items-start sm:px-10">
+      <GlobalMain>
         <VideoConverter
           title={`Convert ${displayFormat(from)} to ${displayFormat(to)}`}
           slogan={`Choose a ${displayFormat(from)} file, convert it to ${displayFormat(to)}, and download the result. This tool processes media in your browser; supported codecs depend on the source file and your browser.`}
@@ -48,7 +52,10 @@ export default async function Page({ params }: Props) {
         <MeadiaFeature from={displayFormat(from)} to={displayFormat(to)} />
         <VideoLinks />
         <FileLinks />
-      </main>
+        <DataSecure />
+        <FormatDef from={displayFormat(from)} to={displayFormat(to)} />
+        <BlogComponent />
+      </GlobalMain>
     </div>
   );
 }

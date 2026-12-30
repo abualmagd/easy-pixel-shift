@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@/public/privacy.css";
 
 export const metadata: Metadata = {
   title: "Terms of Use | EasyPixelShift",

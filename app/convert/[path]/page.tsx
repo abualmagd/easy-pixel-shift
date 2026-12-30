@@ -6,6 +6,11 @@ import ImageLinks from "@/app/src/components/imageLinks";
 import { myDocumentLinks } from "@/app/src/const";
 import { baseFileMetadataTemplate } from "@/app/src/metatags";
 import FFeature from "@/app/src/components/fFeatures";
+import { DataSecure } from "@/app/src/components/data";
+import FormatDef from "@/app/src/components/FormatDef";
+import ComparisonSection from "@/app/src/components/cmpare";
+import { BlogComponent } from "@/app/src/components/blogComponent";
+import { GlobalMain } from "@/app/src/components/Main";
 
 type Props = {
   params: Promise<{ path: string }>;
@@ -35,7 +40,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-5xl flex-col items-center gap-10 bg-white px-4 py-12 sm:px-6 lg:px-10">
+      <GlobalMain>
         <Converter
           title={`Convert ${from.toUpperCase()} to ${to.toUpperCase()}`}
           slogan={`Convert a ${from.toUpperCase()} file to ${to.toUpperCase()} in your browser. Review the format notes below before downloading the result.`}
@@ -45,7 +50,11 @@ export default async function Page({ params }: Props) {
         <FFeature from={from} to={to} />
         <FileLinks />
         <ImageLinks />
-      </main>
+        <DataSecure />
+        <FormatDef from={from} to={to} />
+        <ComparisonSection />
+        <BlogComponent />
+      </GlobalMain>
     </div>
   );
 }

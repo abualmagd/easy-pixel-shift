@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Converter from "@/app/src/components/converterContainer";
+import { BlogComponent } from "@/app/src/components/blogComponent";
+import ComparisonSection from "@/app/src/components/cmpare";
+import { DataSecure } from "@/app/src/components/data";
 import FileFeature from "@/app/src/components/fileFeature";
 import FileLinks from "@/app/src/components/fileLinks";
 import ImageLinks from "@/app/src/components/imageLinks";
+import { GlobalMain } from "@/app/src/components/Main";
+import SeoContent from "@/app/src/components/content";
 import { siteLink } from "@/app/src/const";
 
 export const metadata: Metadata = {
@@ -37,7 +42,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-5xl flex-col items-center gap-10 bg-white px-4 py-12 sm:px-6 lg:px-10">
+      <GlobalMain>
         <Converter
           title="Document converter"
           slogan="Convert supported PDF, DOCX, HTML and TXT files. Choose a target format and review the limitations before using the result."
@@ -47,7 +52,11 @@ export default function Home() {
         <FileFeature />
         <FileLinks />
         <ImageLinks />
-      </main>
+        <DataSecure />
+        <SeoContent page="file" />
+        <ComparisonSection />
+        <BlogComponent />
+      </GlobalMain>
     </div>
   );
 }

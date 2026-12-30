@@ -73,6 +73,7 @@ export default function MyFooter({ dic }: { dic?: any }) {
             </span>
           </Link>
           <FooterLinkGroup className="text-white">
+            <FooterLink href="/blog">Blog</FooterLink>
             <FooterLink href={dic ? `/${dic.lang}/about` : "/about"} target="_blank">
               {dic ? dic.links.about : "About"}
             </FooterLink>

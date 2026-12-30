@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { ToastContainer } from "react-toastify";
+import Link from "next/link";
 import { siteLink } from "./src/const";
 import ImageConverterContainer from "@/app/src/components/imageConverterContainer";
 import ImageFeature from "@/app/src/components/imageFeatureComponent";
 import ImageFormatGuide from "@/app/src/components/imageFormatGuide";
 import ImageLinks from "@/app/src/components/imageLinks";
 import FileLinks from "@/app/src/components/fileLinks";
-import Navbar from "./src/components/navbar";
-import MyFooter from "./src/components/footer";
+import SiteShell from "@/app/src/components/siteShell";
 
 export const metadata: Metadata = {
   title: "Free Online Image Converter | JPG, PNG, WebP, SVG & ICO",
@@ -41,8 +40,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <Navbar />
+    <SiteShell>
       <div className="min-h-screen bg-zinc-50">
         <main className="mx-auto flex w-full max-w-5xl flex-col gap-12 bg-white px-4 py-12 sm:px-6 lg:px-10">
           <ImageConverterContainer
@@ -62,10 +60,23 @@ export default function Page() {
             <ImageLinks />
           </div>
           <FileLinks />
+          <section className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+            <h2 className="text-xl font-semibold text-slate-900">
+              File and image guides
+            </h2>
+            <p className="mt-2 text-slate-700">
+              Browse practical articles about image formats, conversion,
+              compression, privacy, and digital workflows.
+            </p>
+            <Link
+              href="/blog"
+              className="mt-4 inline-block font-semibold text-blue-700 underline"
+            >
+              Read the guides
+            </Link>
+          </section>
         </main>
       </div>
-      <MyFooter />
-      <ToastContainer />
-    </>
+    </SiteShell>
   );
 }

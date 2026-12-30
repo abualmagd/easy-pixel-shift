@@ -11,6 +11,7 @@ import {
   convertPdfToDocxSimple,
   convertPdfToTxt,
   convertPdfToHtml,
+  convertPdfToTxt,
   convertTxtToPdf,
   htmlToPdf,
 } from "./pdf";
@@ -78,6 +79,8 @@ export async function multiFileConvert(file: File, to: string) {
         return convertPdfToDocxSimple(file);
       case "html":
         return convertPdfToHtml(file);
+      case "artxt":
+        return convertPdfToTxt(file); //fix this
       default:
         throw new Error(`PDF to ${to.toUpperCase()} conversion is not supported.`);
     }

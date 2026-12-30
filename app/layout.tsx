@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import MyFooter from "./src/components/footer";
 import { ToastContainer } from "react-toastify";
-import Navbar from "./src/components/navbar";
 import { siteLink } from "./src/const";
 import Script from "next/script";
 
@@ -41,18 +39,15 @@ export default function RootLayout({
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-NWVRE58F5M"
           strategy="afterInteractive"
-        ></Script>
+        />
         <Script id="google-analytics">
-          {` window.dataLayer = window.dataLayer || [];
-  function gtag(){window.dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NWVRE58F5M'); `}
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-NWVRE58F5M');`}
         </Script>
-
-        <Navbar />
         {children}
-        <MyFooter />
+        <div id="container-7fb5ee8521ee85826de075ff3cbd4f42"></div>
         <ToastContainer />
       </body>
     </html>

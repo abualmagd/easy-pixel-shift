@@ -1,6 +1,4 @@
-import { ToastContainer } from "react-toastify";
-import MyFooter from "../src/components/footer";
-import Navbar from "../src/components/navbar";
+import SiteShell from "../src/components/siteShell";
 import { getDictionary } from "./dictioneries";
 
 export async function generateStaticParams() {
@@ -19,10 +17,7 @@ export default async function Layout({
 
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="min-h-screen">
-      <Navbar dic={dic} />
-      {children}
-      <MyFooter dic={dic} />
-      <ToastContainer />
+      <SiteShell dic={dic}>{children}</SiteShell>
     </div>
   );
 }

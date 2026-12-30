@@ -4,7 +4,11 @@ import ImageFeature from "../../src/components/imageFeatureComponent";
 import ImageFormatGuide from "../../src/components/imageFormatGuide";
 import ImageLinks from "../../src/components/imageLinks";
 import FileLinks from "../../src/components/fileLinks";
+import { BlogComponent } from "@/app/src/components/blogComponent";
 import { siteLink } from "@/app/src/const";
+import { DataSecure } from "@/app/src/components/data";
+import ComparisonSection from "@/app/src/components/cmpare";
+import { GlobalMain } from "@/app/src/components/Main";
 
 export const metadata: Metadata = {
   title: "Online Image Converter | JPG, PNG, WebP, SVG & ICO",
@@ -38,7 +42,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-5xl flex-col items-center gap-10 bg-white px-4 py-12 sm:px-6 lg:px-10">
+      <GlobalMain>
         <ImageConverterContainer
           title="Image converter"
           slogan="Choose an image, select a supported output format, and convert it in your browser."
@@ -49,7 +53,10 @@ export default function Page() {
         <ImageFormatGuide />
         <ImageLinks />
         <FileLinks />
-      </main>
+        <DataSecure />
+        <ComparisonSection />
+        <BlogComponent />
+      </GlobalMain>
     </div>
   );
 }
