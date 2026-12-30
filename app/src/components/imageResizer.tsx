@@ -15,6 +15,7 @@ import { IoMdCloseCircleOutline, IoMdSettings } from "react-icons/io";
 import { HiOutlinePhotograph, HiOutlineShare } from "react-icons/hi";
 import { downloadFile, notify } from "../services/utils";
 import { processResizing } from "../services/img";
+import { handleFileDrop } from "./fileDrop";
 
 const SOCIAL_PRESETS = [
   { name: "Instagram Post (Square)", w: 1080, h: 1080 },
@@ -26,6 +27,7 @@ const SOCIAL_PRESETS = [
 export default function ImageResizer() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [originalDimensions, setOriginalDimensions] = useState({ w: 0, h: 0 });
+  const accept = "image/*";
 
   // Resize Settings
   const [mode, setMode] = useState<"size" | "percentage" | "social">("size");
@@ -39,8 +41,7 @@ export default function ImageResizer() {
   const [targetKb, setTargetKb] = useState<number | "">("");
   const [format, setFormat] = useState<string>("original");
 
-  const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleFile = (file: File | undefined) => {
     if (file) {
       const img = new Image();
       img.src = URL.createObjectURL(file);
@@ -51,6 +52,9 @@ export default function ImageResizer() {
         setSelectedFile(file);
       };
     }
+  };
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    handleFile(e.target.files?.[0]);
   };
 
   const syncDimensions = (val: number, type: "w" | "h") => {
@@ -86,17 +90,21 @@ export default function ImageResizer() {
       {!selectedFile ? (
         <Label
           htmlFor="drop-resizer"
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) =>
+            handleFileDrop(event, accept, (files) => handleFile(files[0]))
+          }
           className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 dark:bg-gray-700"
         >
           <HiOutlinePhotograph className="text-4xl text-gray-400 mb-2" />
           <p className="text-sm text-gray-500 font-semibold">
-            Upload an image to start resizing
+            Click to upload or drag and drop an image
           </p>
           <FileInput
             id="drop-resizer"
             className="hidden"
-            onChange={handleFile}
-            accept="image/*"
+            onChange={handleChange}
+            accept={accept}
           />
         </Label>
       ) : (

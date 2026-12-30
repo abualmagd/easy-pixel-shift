@@ -74,6 +74,7 @@ export const specialConverters = [
   { name: "VIDEO/Audio Converter", link: "/converters/video-converter" },
   { name: "Image Resizer", link: "/image-resizer" },
   { name: "Image Compressor", link: "/image-compressor" },
+  { name: "Remove Background", link: "/remove-background" },
 ];
 
 export const allMediaConversions = [

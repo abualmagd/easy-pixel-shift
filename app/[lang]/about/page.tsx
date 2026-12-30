@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
-import { title } from "../src/const";
+import { title } from "@/app/src/const";
 
 export const metadata = {
   title: "Who is Easy Pixel Shift",

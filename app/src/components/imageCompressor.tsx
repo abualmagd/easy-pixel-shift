@@ -5,6 +5,7 @@ import { useState } from "react";
 import { IoMdCloseCircleOutline } from "react-icons/io";
 import { downloadFile, notify } from "../services/utils";
 import { processCompression } from "../services/img";
+import { handleFileDrop } from "./fileDrop";
 
 // Helper to format bytes
 const formatSize = (bytes: number | undefined) => {
@@ -18,12 +19,13 @@ const formatSize = (bytes: number | undefined) => {
 export default function ImageCompressor() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [quality, setQuality] = useState<number>(0.7);
+  const accept = "image/jpeg,image/png";
 
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (files && files[0]) {
-      setSelectedFile(files[0]);
-    }
+  const handleFile = (file: File | undefined) => {
+    if (file) setSelectedFile(file);
+  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    handleFile(e.target.files?.[0]);
   };
 
   return (
@@ -37,18 +39,22 @@ export default function ImageCompressor() {
         <div className="flex w-full items-center justify-center mt-5">
           <Label
             htmlFor="dropzone-file"
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) =>
+              handleFileDrop(event, accept, (files) => handleFile(files[0]))
+            }
             className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700"
           >
             <div className="flex flex-col items-center justify-center pb-6 pt-5">
               <p className="mb-2 text-sm text-gray-500 font-semibold">
-                Click to upload image
+                Click to upload or drag and drop an image
               </p>
             </div>
             <FileInput
-              onChange={handleFile}
+              onChange={handleChange}
               id="dropzone-file"
               className="hidden"
-              accept="image/jpeg,image/png"
+              accept={accept}
             />
           </Label>
         </div>

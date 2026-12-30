@@ -1,5 +1,6 @@
+import { notFound } from "next/navigation";
 import SiteShell from "../src/components/siteShell";
-import { getDictionary } from "./dictioneries";
+import { getDictionary, hasLocale } from "./dictioneries";
 
 export async function generateStaticParams() {
   return [{ lang: "ar" }, { lang: "fr" }];
@@ -10,9 +11,10 @@ export default async function Layout({
   params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{ lang: "ar" | "fr" }>;
+  params: Promise<{ lang: string }>;
 }>) {
   const lang = (await params).lang;
+  if (!hasLocale(lang)) notFound();
   const dic = await getDictionary(lang);
 
   return (

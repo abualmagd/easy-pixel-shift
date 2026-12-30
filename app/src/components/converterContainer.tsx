@@ -3,6 +3,7 @@
 import { FileInput, Label } from "flowbite-react";
 import { useState } from "react";
 import MyConverter from "./myConverter";
+import { handleFileDrop } from "./fileDrop";
 
 export default function Converter(props: {
   title: string;
@@ -11,13 +12,17 @@ export default function Converter(props: {
   to: string;
 }) {
   const [selectedFile, updateSelectedFile] = useState<File | null>();
+  const accept =
+    ".pdf,.docx,.html,.htm,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/html,text/plain";
 
   const removeSelectedFile = () => {
     updateSelectedFile(null);
   };
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files![0] ? Array.from(e.target.files!)[0] : null;
-    updateSelectedFile(file!);
+  const handleFile = (file: File | undefined) => {
+    updateSelectedFile(file ?? null);
+  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    handleFile(e.target.files?.[0]);
   };
   return (
     <div className=" flex flex-col gap-3 w-full items-center">
@@ -30,6 +35,10 @@ export default function Converter(props: {
         <div className="flex w-full items-center justify-center">
           <Label
             htmlFor="dropzone-file"
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) =>
+              handleFileDrop(event, accept, (files) => handleFile(files[0]))
+            }
             className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500 dark:hover:bg-gray-600"
           >
             <div className="flex flex-col items-center justify-center pb-6 pt-5">
@@ -49,14 +58,16 @@ export default function Converter(props: {
                 />
               </svg>
               <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                <span className="font-semibold">Click to upload</span>
+                <span className="font-semibold">
+                  Click to upload or drag and drop a file
+                </span>
               </p>
             </div>
             <FileInput
-              onChange={(e) => handleFile(e)}
+              onChange={handleChange}
               id="dropzone-file"
               className="hidden"
-              accept=".pdf,.docx,.html,.htm,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/html,text/plain"
+              accept={accept}
             />
           </Label>
         </div>

@@ -11,7 +11,6 @@ import {
   convertPdfToDocxSimple,
   convertPdfToTxt,
   convertPdfToHtml,
-  convertPdfToTxt,
   convertTxtToPdf,
   htmlToPdf,
 } from "./pdf";

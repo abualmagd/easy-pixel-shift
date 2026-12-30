@@ -73,7 +73,6 @@ export async function convertPdfToTxt(file: File): Promise<Blob> {
     type: "text/plain;charset=utf-8",
   });
 }
-
 export async function convertPdfToDocxSimple(file: File): Promise<Blob> {
   if (typeof window === "undefined") {
     throw new Error("PDF conversion must run in the browser, not during SSR");
@@ -183,6 +182,10 @@ export const readFileAsText = (file: File) => {
 };
 
 export const htmlToPdf = async (file: File): Promise<Blob> => {
+  if (typeof window === "undefined") {
+    throw new Error("HTML-to-PDF conversion must run in the browser, not during SSR");
+  }
+
   let container: HTMLDivElement | null = null;
 
   try {
@@ -221,8 +224,6 @@ export const htmlToPdf = async (file: File): Promise<Blob> => {
     if (!imgData || !imgData.startsWith("data:image/png;base64,")) {
       throw new Error("Invalid PNG data generated");
     }
-
-    if (typeof window === "undefined") return;
 
     // 2. Dynamically import the heavy browser-dependent libraries
     const { jsPDF } = await import("jspdf");
@@ -765,46 +766,4 @@ export async function convertPdfToJpgFirstPage(pdfFile: File): Promise<Blob> {
       reject(new Error(`Conversion failed: ${error}`));
     }
   });
-}
-
-/**
- * Convert PDF file to TXT Blob using pdfjs-dist
- * @param file - PDF File object
- * @returns Promise resolving to TXT Blob
- */
-export async function convertPdfToTxt(file: File): Promise<Blob> {
-  try {
-    const pdfjsLib = await import("pdfjs-dist");
-    // Load pdfjs worker
-
-    pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-
-    // Convert file to ArrayBuffer
-    const arrayBuffer = await file.arrayBuffer();
-
-    // Load the PDF document
-    const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
-    const pdf = await loadingTask.promise;
-
-    let extractedText = "";
-
-    // Extract text from each page
-    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-      const page = await pdf.getPage(pageNum);
-      const textContent = await page.getTextContent();
-
-      // Combine text items with spaces
-      const pageText = textContent.items.map((item: any) => item.str).join(" ");
-
-      extractedText += pageText + "\n\n";
-    }
-
-    // Create and return TXT Blob
-    return new Blob([extractedText.trim()], {
-      type: "text/plain;charset=utf-8",
-    });
-  } catch (error) {
-    console.error("Error converting PDF to TXT:", error);
-    throw new Error(`Failed to convert PDF to TXT: ${error}`);
-  }
 }

@@ -5,6 +5,7 @@ import { UnencodedFrame } from "modern-gif";
 import { BsGear } from "react-icons/bs";
 import { FileInput, Label } from "flowbite-react";
 import { ChangeEvent, useState } from "react";
+import { handleFileDrop } from "./fileDrop";
 
 export default function GifCustomizer({
   frames,
@@ -56,21 +57,19 @@ export default function GifCustomizer({
     handle(filtrdFrames);
   };
 
-  const addNewFrame = (e: ChangeEvent<HTMLInputElement>, index: number) => {
-    const { files } = e.target;
-    if (files) {
-      const url = URL.createObjectURL(files[0]);
-      const newFrame: UnencodedFrame = {
-        data: url,
-        delay: 100,
-        left: 0,
-        top: 0,
-      };
-      const nFrames = [...myFrames];
-      nFrames.splice(index + 1, 0, newFrame);
-      setMyFrames(nFrames);
-      handle(nFrames);
-    }
+  const addNewFrame = (file: File | undefined, index: number) => {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const newFrame: UnencodedFrame = {
+      data: url,
+      delay: 100,
+      left: 0,
+      top: 0,
+    };
+    const nFrames = [...myFrames];
+    nFrames.splice(index + 1, 0, newFrame);
+    setMyFrames(nFrames);
+    handle(nFrames);
   };
 
   return (
@@ -136,14 +135,25 @@ export default function GifCustomizer({
                   </div>
                 </ul>
               </li>
-              <div className=" my-5" key={i}>
+              <div
+                className="my-5"
+                key={i}
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) =>
+                  handleFileDrop(event, "image/*", (files) =>
+                    addNewFrame(files[0], i),
+                  )
+                }
+              >
                 <Label className="mb-2 block" htmlFor="file-upload">
-                  Add image frame here
+                  Add image frame here or drag and drop an image
                 </Label>
                 <FileInput
                   id="file-upload"
                   accept="image/*"
-                  onChange={(e) => addNewFrame(e, i)}
+                  onChange={(event) =>
+                    addNewFrame(event.target.files?.[0], i)
+                  }
                 />
               </div>
             </div>

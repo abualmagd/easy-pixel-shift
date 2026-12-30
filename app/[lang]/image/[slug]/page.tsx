@@ -8,7 +8,7 @@ import { baseMetadataTemplate } from "@/app/src/metatags";
 import type { Metadata } from "next";
 
 type Props = {
-  params: Promise<{ slug: string; lang: "ar" | "fr" }>;
+  params: Promise<{ slug: string; lang: string }>;
 };
 
 export async function generateStaticParams() {

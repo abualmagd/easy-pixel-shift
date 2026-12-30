@@ -8,10 +8,12 @@ import { downloadFile, notify } from "../services/utils";
 import { UnencodedFrame } from "modern-gif";
 import { makeGif } from "../services/gif";
 import GifCustomizer from "./gifCustomizer";
+import { handleFileDrop } from "./fileDrop";
 
 export default function GifMaker() {
   const [selectedFiles, updateSelectedFiles] = useState<File[] | null>();
   const [frames, setFrames] = useState<UnencodedFrame[] | null>();
+  const accept = "image/*";
 
   const handleChangeFrames = (value: UnencodedFrame[]) => {
     setFrames(value);
@@ -20,14 +22,17 @@ export default function GifMaker() {
   const removeSelectedFile = () => {
     updateSelectedFiles(null);
   };
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    updateSelectedFiles(Array.from(files!));
-    const myFrames = Array.from(files!).map((f) => {
+  const handleFiles = (files: File[]) => {
+    if (files.length === 0) return;
+    updateSelectedFiles(files);
+    const myFrames = files.map((f) => {
       const url = URL.createObjectURL(f);
       return { data: url, delay: 100 };
     });
     setFrames(myFrames);
+  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    handleFiles(Array.from(e.target.files ?? []));
   };
   return (
     <div className=" flex flex-col gap-3 w-full items-center">
@@ -47,6 +52,10 @@ export default function GifMaker() {
         <div className="flex w-full items-center justify-center">
           <Label
             htmlFor="dropzone-file"
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) =>
+              handleFileDrop(event, accept, handleFiles, true)
+            }
             className="flex h-64 w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:border-gray-500 dark:hover:bg-gray-600"
           >
             <div className="flex flex-col items-center justify-center pb-6 pt-5">
@@ -66,14 +75,16 @@ export default function GifMaker() {
                 />
               </svg>
               <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
-                <span className="font-semibold">Click to upload</span>
+                <span className="font-semibold">
+                  Click to upload or drag and drop images
+                </span>
               </p>
             </div>
             <FileInput
-              onChange={(e) => handleFile(e)}
+              onChange={handleChange}
               id="dropzone-file"
               className="hidden"
-              accept="image/*"
+              accept={accept}
               multiple
             />
           </Label>

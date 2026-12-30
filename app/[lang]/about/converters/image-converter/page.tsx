@@ -1,8 +1,8 @@
 import { Metadata } from "next";
-import ImageConverterContainer from "../../src/components/imageConverterContainer";
-import ImageFeature from "../../src/components/imageFeatureComponent";
-import ImageLinks from "../../src/components/imageLinks";
-import FileLinks from "../../src/components/fileLinks";
+import ImageConverterContainer from "@/app/src/components/imageConverterContainer";
+import ImageFeature from "@/app/src/components/imageFeatureComponent";
+import ImageLinks from "@/app/src/components/imageLinks";
+import FileLinks from "@/app/src/components/fileLinks";
 import { siteLink } from "@/app/src/const";
 
 export const metadata: Metadata = {

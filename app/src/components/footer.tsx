@@ -30,6 +30,7 @@ export default function MyFooter({ dic }: { dic?: any }) {
               {dic ? dic.links.videoConverter : "Video converter"}
             </FooterLink>
             <FooterLink href="/converters/gif-maker">GIF maker</FooterLink>
+            <FooterLink href="/remove-background">Remove background</FooterLink>
           </FooterLinkGroup>
         </div>
         <div>
