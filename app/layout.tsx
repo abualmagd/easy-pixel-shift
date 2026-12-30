@@ -18,9 +18,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Easy Pixel Shift",
-  description: "convert image compress images convert jpg to pdf ",
   metadataBase: new URL(`${siteLink}`),
+  title: {
+    default: "Easy Pixel Shift | Online File Converters",
+    template: "%s | Easy Pixel Shift",
+  },
+  description:
+    "Convert image, document and media files with Easy Pixel Shift's browser-based tools.",
 };
 
 export default function RootLayout({
@@ -29,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
